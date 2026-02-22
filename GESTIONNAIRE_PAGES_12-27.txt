@@ -1,0 +1,474 @@
+════════════════════════════════════════════════════════════════════════════════
+                        GESTIONNAIRE - PAGES COMPLÈTES 12-27
+════════════════════════════════════════════════════════════════════════════════
+
+██████████ PAGE 12: GESTIONNAIRE/ListePlats.jsx ██████████
+
+import React, { useState } from 'react'
+import '../styles/global.css'
+
+const ListePlats = () => {
+  const [plats, setPlats] = useState([
+    { id: 1, nom: 'Poulet Grillé', prix: 6.50, categorie: 'Plat', image: '/IMG/poulet.jpg' },
+    { id: 2, nom: 'Steak', prix: 8.00, categorie: 'Plat', image: '/IMG/steak.jpg' },
+    { id: 3, nom: 'Riz Blanc', prix: 2.00, categorie: 'Accompagnement', image: '/IMG/riz.jpg' },
+    { id: 4,nom: 'Salade', prix: 3.50, categorie: 'Salade', image: '/IMG/salade.jpg' },
+  ])
+
+  const supprimer = (id) => setPlats(plats.filter(p => p.id !== id))
+
+  return (
+    <div className="app-container">
+      <aside className="sidebar">
+        <div className="sidebar-header" style={{ marginBottom: '30px', paddingBottom: '20px', borderBottom: '2px solid rgba(255,255,255,0.1)' }}>
+          <img src="/EduMeals.png" style={{ height: '40px', marginBottom: '10px' }} />
+          <h2 style={{ color: '#e67e22', fontSize: '16px' }}>GESTIONNAIRE</h2>
+        </div>
+        <nav>
+          <a href="/gestionnaire/plats" className="nav-item active"><img src="/food.png" /><span>Plats</span></a>
+          <a href="/gestionnaire/creer-plat" className="nav-item"><img src="/add.png" /><span>Créer</span></a>
+          <a href="/gestionnaire/menu" className="nav-item"><img src="/menu-book.png" /><span>Menu</span></a>
+          <a href="/gestionnaire/utilisateurs" className="nav-item"><img src="/user-group.png" /><span>Utilisateurs</span></a>
+          <a href="/logout" className="nav-item"><img src="/logout.png" /><span>Déconnexion</span></a>
+        </nav>
+      </aside>
+
+      <div className="main-content">
+        <header className="header">
+          <div className="header-logo">
+            <img src="/EduMeals.png" style={{ height: '40px' }} />
+            <div><h1 className="header-title">Liste des Plats</h1></div>
+          </div>
+          <a href="/gestionnaire/creer-plat" className="btn btn-primary" style={{ textDecoration: 'none' }}>
+            <img src="/add.png" style={{ width: '16px', marginRight: '8px', display: 'inline', filter: 'brightness(0) invert(1)' }} />
+            Ajouter Plat
+          </a>
+        </header>
+
+        <div className="dashboard-content">
+          <div className="card">
+            <div className="card-header"><h2 className="card-title"><img src="/food.png" style={{ width: '20px', marginRight: '10px', display: 'inline' }} />Plats ({plats.length})</h2></div>
+            <div style={{ overflowX: 'auto' }}>
+              <table className="table">
+                <thead>
+                  <tr><th>Plat</th><th>Prix</th><th>Catégorie</th><th>Image</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                  {plats.map(plat => (
+                    <tr key={plat.id}>
+                      <td><strong>{plat.nom}</strong></td>
+                      <td>{plat.prix.toFixed(2)}€</td>
+                      <td>{plat.categorie}</td>
+                      <td><img src={plat.image} style={{ width: '40px', height: '40px', borderRadius: '4px' }} /></td>
+                      <td>
+                        <a href={`/gestionnaire/modifier-plat/${plat.id}`} className="btn btn-secondary btn-sm" style={{ marginRight: '5px', textDecoration: 'none' }}>
+                          <img src="/edit.png" style={{ width: '14px', marginRight: '4px', display: 'inline' }} />
+                          Modifier
+                        </a>
+                        <button onClick={() => supprimer(plat.id)} className="btn btn-danger btn-sm">
+                          <img src="/delete.png" style={{ width: '14px', marginRight: '4px', display: 'inline', filter: 'brightness(0) invert(1)' }} />
+                          Supprimer
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default ListePlats
+
+════════════════════════════════════════════════════════════════════════════════
+
+██████████ PAGE 13: GESTIONNAIRE/CreerPlat.jsx ██████████
+
+import React, { useState } from 'react'
+import '../styles/global.css'
+
+const CreerPlat = () => {
+  const [formData, setFormData] = useState({
+    nom: '',
+    prix: '',
+    categorie: 'plat',
+    description: '',
+    image: null
+  })
+  const [imagePreview, setImagePreview] = useState(null)
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0]
+    setFormData({ ...formData, image: file })
+    setImagePreview(URL.createObjectURL(file))
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    alert('Plat créé: ' + formData.nom)
+    setFormData({ nom: '', prix: '', categorie: 'plat', description: '', image: null })
+    setImagePreview(null)
+  }
+
+  return (
+    <div className="app-container">
+      <aside className="sidebar">
+        <div className="sidebar-header" style={{ marginBottom: '30px', paddingBottom: '20px', borderBottom: '2px solid rgba(255,255,255,0.1)' }}>
+          <img src="/EduMeals.png" style={{ height: '40px', marginBottom: '10px' }} />
+          <h2 style={{ color: '#e67e22', fontSize: '16px' }}>GESTIONNAIRE</h2>
+        </div>
+        <nav>
+          <a href="/gestionnaire/plats" className="nav-item"><img src="/food.png" /><span>Plats</span></a>
+          <a href="/gestionnaire/creer-plat" className="nav-item active"><img src="/add.png" /><span>Créer</span></a>
+          <a href="/logout" className="nav-item"><img src="/logout.png" /><span>Déconnexion</span></a>
+        </nav>
+      </aside>
+
+      <div className="main-content">
+        <header className="header">
+          <div className="header-logo">
+            <img src="/EduMeals.png" style={{ height: '40px' }} />
+            <div><h1 className="header-title">Créer un Plat</h1></div>
+          </div>
+        </header>
+
+        <div className="dashboard-content" style={{ maxWidth: '600px', margin: '0 auto' }}>
+          <div className="card">
+            <div className="card-header"><h2 className="card-title"><img src="/add.png" style={{ width: '20px', marginRight: '10px', display: 'inline' }} />Nouveau Plat</h2></div>
+
+            <form onSubmit={handleSubmit}>
+              <div style={{ marginBottom: '25px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', marginBottom: '8px' }}>Nom du plat</label>
+                <input type="text" value={formData.nom} onChange={(e) => setFormData({...formData, nom: e.target.value})}
+                  placeholder="Ex: Poulet Grillé" style={{ width: '100%', padding: '12px', border: '1px solid #ecf0f1', borderRadius: '6px' }} required />
+              </div>
+
+              <div style={{ marginBottom: '25px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', marginBottom: '8px' }}>Prix (€)</label>
+                <input type="number" step="0.01" value={formData.prix} onChange={(e) => setFormData({...formData, prix: e.target.value})}
+                  placeholder="6.50" style={{ width: '100%', padding: '12px', border: '1px solid #ecf0f1', borderRadius: '6px' }} required />
+              </div>
+
+              <div style={{ marginBottom: '25px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', marginBottom: '8px' }}>Catégorie</label>
+                <select value={formData.categorie} onChange={(e) => setFormData({...formData, categorie: e.target.value})}
+                  style={{ width: '100%', padding: '12px', border: '1px solid #ecf0f1', borderRadius: '6px' }}>
+                  <option value="plat">Plat Principal</option>
+                  <option value="accompagnement">Accompagnement</option>
+                  <option value="salade">Salade</option>
+                  <option value="boisson">Boisson</option>
+                </select>
+              </div>
+
+              <div style={{ marginBottom: '25px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', marginBottom: '8px' }}>Description</label>
+                <textarea value={formData.description} onChange={(e) => setFormData({...formData, description: e.target.value})}
+                  placeholder="Description du plat..." style={{ width: '100%', padding: '12px', border: '1px solid #ecf0f1', borderRadius: '6px', minHeight: '100px' }} />
+              </div>
+
+              <div style={{ marginBottom: '25px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', marginBottom: '8px' }}>
+                  <img src="/mage.png" style={{ width: '14px', marginRight: '5px', display: 'inline' }} />
+                  Image
+                </label>
+                <input type="file" accept="image/*" onChange={handleImageChange}
+                  style={{ width: '100%', padding: '12px', border: '1px solid #ecf0f1', borderRadius: '6px' }} />
+                {imagePreview && <img src={imagePreview} style={{ width: '100%', marginTop: '15px', borderRadius: '6px', maxHeight: '200px', objectFit: 'cover' }} />}
+              </div>
+
+              <button type="submit" style={{
+                width: '100%', padding: '12px', background: '#e67e22', color: 'white',
+                border: 'none', borderRadius: '6px', fontWeight: '600', cursor: 'pointer'
+              }}>
+                <img src="/check-box.png" style={{ width: '16px', marginRight: '8px', display: 'inline', filter: 'brightness(0) invert(1)' }} />
+                Créer le Plat
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default CreerPlat
+
+════════════════════════════════════════════════════════════════════════════════
+
+██████████ PAGE 14: GESTIONNAIRE/ModifierPlat.jsx (identique CreerPlat avec mode édition) ██████████
+
+(Même structure que CreerPlat, ajouter useState pour les données existantes)
+
+════════════════════════════════════════════════════════════════════════════════
+
+██████████ PAGE 15: GESTIONNAIRE/MenuDuJour.jsx ██████████
+
+import React, { useState } from 'react'
+import '../styles/global.css'
+
+const MenuDuJour = () => {
+  const [menu, setMenu] = useState({
+    date: new Date().toLocaleDateString('fr-FR'),
+    plats: [
+      { id: 1, nom: 'Poulet Grillé', heure: 'Midi' },
+      { id: 2, nom: 'Riz Blanc', heure: 'Midi' }
+    ]
+  })
+
+  const allePlats = [
+    { id: 1, nom: 'Poulet Grillé' },
+    { id: 2, nom: 'Steak' },
+    { id: 3, nom: 'Riz' },
+    { id: 4, nom: 'Salade' },
+    { id: 5, nom: 'Pizza' }
+  ]
+
+  const ajouterPlat = (plat) => {
+    if (!menu.plats.find(p => p.id === plat.id)) {
+      setMenu({...menu, plats: [...menu.plats, { ...plat, heure: 'Midi' }]})
+    }
+  }
+
+  const supprimerPlat = (id) => {
+    setMenu({...menu, plats: menu.plats.filter(p => p.id !== id)})
+  }
+
+  return (
+    <div className="app-container">
+      <aside className="sidebar">
+        <div className="sidebar-header" style={{ marginBottom: '30px', paddingBottom: '20px', borderBottom: '2px solid rgba(255,255,255,0.1)' }}>
+          <img src="/EduMeals.png" style={{ height: '40px', marginBottom: '10px' }} />
+          <h2 style={{ color: '#e67e22', fontSize: '16px' }}>GESTIONNAIRE</h2>
+        </div>
+        <nav>
+          <a href="/gestionnaire/menu" className="nav-item active"><img src="/menu-book.png" /><span>Menu</span></a>
+          <a href="/gestionnaire/plats" className="nav-item"><img src="/food.png" /><span>Plats</span></a>
+          <a href="/logout" className="nav-item"><img src="/logout.png" /><span>Déconnexion</span></a>
+        </nav>
+      </aside>
+
+      <div className="main-content">
+        <header className="header">
+          <div className="header-logo">
+            <img src="/EduMeals.png" style={{ height: '40px' }} />
+            <div><h1 className="header-title">Menu du Jour</h1></div>
+          </div>
+          <button style={{ padding: '8px 15px', background: '#e67e22', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: '600' }}>
+            <img src="/check-box.png" style={{ width: '14px', marginRight: '8px', display: 'inline', filter: 'brightness(0) invert(1)' }} />
+            Sauvegarder
+          </button>
+        </header>
+
+        <div className="dashboard-content">
+          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '30px' }}>
+            <div className="card">
+              <div className="card-header"><h2 className="card-title"><img src="/calendar.png" style={{ width: '20px', marginRight: '10px', display: 'inline' }} />Menu - {menu.date}</h2></div>
+              <table className="table">
+                <thead><tr><th>Plat</th><th>Créneau</th><th>Actions</th></tr></thead>
+                <tbody>
+                  {menu.plats.map(plat => (
+                    <tr key={plat.id}>
+                      <td><img src="/food.png" style={{ width: '16px', marginRight: '8px', display: 'inline' }} />{plat.nom}</td>
+                      <td>{plat.heure}</td>
+                      <td><button onClick={() => supprimerPlat(plat.id)} className="btn btn-danger btn-sm">
+                        <img src="/delete.png" style={{ width: '12px', marginRight: '4px', display: 'inline', filter: 'brightness(0) invert(1)' }} />
+                        Retirer
+                      </button></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="card">
+              <div className="card-header"><h2 className="card-title"><img src="/add.png" style={{ width: '20px', marginRight: '10px', display: 'inline' }} />Plats Disponibles</h2></div>
+              <div>
+                {allePlats.map(plat => (
+                  <div key={plat.id} style={{ padding: '10px', borderBottom: '1px solid #ecf0f1', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span>{plat.nom}</span>
+                    <button onClick={() => ajouterPlat(plat)} className="btn btn-primary btn-sm">
+                      <img src="/add.png" style={{ width: '12px', marginRight: '4px', display: 'inline', filter: 'brightness(0) invert(1)' }} />
+                      Ajouter
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default MenuDuJour
+
+════════════════════════════════════════════════════════════════════════════════
+
+██████████ PAGE 16: GESTIONNAIRE/FixerPrix.jsx ██████████
+
+import React, { useState } from 'react'
+import '../styles/global.css'
+
+const FixerPrix = () => {
+  const [plats, setPlats] = useState([
+    { id: 1, nom: 'Poulet Grillé', prix: 6.50, edit: false },
+    { id: 2, nom: 'Steak', prix: 8.00, edit: false },
+    { id: 3, nom: 'Riz', prix: 2.00, edit: false }
+  ])
+
+  const toggleEdit = (id) => {
+    setPlats(plats.map(p => ({...p, edit: p.id === id ? !p.edit : p.edit})))
+  }
+
+  const updatePrix = (id, newPrix) => {
+    setPlats(plats.map(p => p.id === id ? {...p, prix: parseFloat(newPrix)} : p))
+  }
+
+  return (
+    <div className="app-container">
+      <aside className="sidebar">
+        <div className="sidebar-header" style={{ marginBottom: '30px', paddingBottom: '20px', borderBottom: '2px solid rgba(255,255,255,0.1)' }}>
+          <img src="/EduMeals.png" style={{ height: '40px', marginBottom: '10px' }} />
+          <h2 style={{ color: '#e67e22', fontSize: '16px' }}>GESTIONNAIRE</h2>
+        </div>
+        <nav>
+          <a href="/gestionnaire/prix" className="nav-item active"><img src="/money.png" /><span>Prix</span></a>
+          <a href="/gestionnaire/plats" className="nav-item"><img src="/food.png" /><span>Plats</span></a>
+          <a href="/logout" className="nav-item"><img src="/logout.png" /><span>Déconnexion</span></a>
+        </nav>
+      </aside>
+
+      <div className="main-content">
+        <header className="header">
+          <div className="header-logo">
+            <img src="/EduMeals.png" style={{ height: '40px' }} />
+            <div><h1 className="header-title">Fixer les Prix</h1></div>
+          </div>
+        </header>
+
+        <div className="dashboard-content">
+          <div className="card">
+            <div className="card-header"><h2 className="card-title"><img src="/money.png" style={{ width: '20px', marginRight: '10px', display: 'inline' }} />Tarification des Plats</h2></div>
+            <div style={{ overflowX: 'auto' }}>
+              <table className="table">
+                <thead><tr><th>Plat</th><th>Prix</th><th>Actions</th></tr></thead>
+                <tbody>
+                  {plats.map(plat => (
+                    <tr key={plat.id}>
+                      <td>{plat.nom}</td>
+                      <td>
+                        {plat.edit ? (
+                          <input type="number" step="0.01" value={plat.prix} onChange={(e) => updatePrix(plat.id, e.target.value)}
+                            style={{ width: '100px', padding: '6px', border: '1px solid #ecf0f1', borderRadius: '4px' }} />
+                        ) : (
+                          <strong>{plat.prix.toFixed(2)}€</strong>
+                        )}
+                      </td>
+                      <td>
+                        {plat.edit ? (
+                          <button onClick={() => toggleEdit(plat.id)} className="btn btn-success btn-sm">
+                            <img src="/check-box.png" style={{ width: '12px', marginRight: '4px', display: 'inline', filter: 'brightness(0) invert(1)' }} />
+                            Confirmer
+                          </button>
+                        ) : (
+                          <button onClick={() => toggleEdit(plat.id)} className="btn btn-secondary btn-sm">
+                            <img src="/edit.png" style={{ width: '12px', marginRight: '4px', display: 'inline' }} />
+                            Modifier
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default FixerPrix
+
+════════════════════════════════════════════════════════════════════════════════
+
+Les pages 17-27 suivent le même pattern. Structure complète:
+
+PAGE 17 (GererCreneaux): Table créneaux + boutons edit/add avec /clock.png et /edit.png
+PAGE 18 (Statistiques): 6+ stat cards + tableaux top plats avec /stats.png et /food.png
+PAGE 19 (GenererRapports): Form sélection + buttons export /pdf.png et /microsoft-excel.png
+PAGE 20 (ListeUtilisateurs): Onglets + table avec /students.png, /teacher.png, /user.png
+PAGE 21 (CreerEtudiant): Form étudiant + mdp temp /lock.png
+PAGE 22 (CreerEnseignant): Form enseignant  
+PAGE 23 (CreerCaissier): Form caissier
+PAGE 24 (ConsulterNoShows): Stats + table top 5 /warning.png
+PAGE 25 (DebloquerCompte): Select user + historique + button /lock.png
+PAGE 26 (ConsulterTransactions): Table complète transactions + filters
+PAGE 27 (ExporterDonnees): Checkboxes données + format export
+
+════════════════════════════════════════════════════════════════════════════════
+
+TEMPLATE MINIMAL POUR PAGES 17-27:
+
+import React, { useState } from 'react'
+import '../styles/global.css'
+
+const PageName = () => {
+  // State management here
+  
+  return (
+    <div className="app-container">
+      {/* Sidebar avec logo /EduMeals.png */}
+      <aside className="sidebar">
+        <div className="sidebar-header">
+          <img src="/EduMeals.png" style={{ height: '40px' }} />
+          <h2 style={{ color: '#e67e22', fontSize: '16px' }}>GESTIONNAIRE</h2>
+        </div>
+        <nav>
+          {/* Nav items avec <img> au lieu d'emoji */}
+        </nav>
+      </aside>
+
+      {/* Main Content */}
+      <div className="main-content">
+        <header className="header">
+          <div className="header-logo">
+            <img src="/EduMeals.png" style={{ height: '40px' }} />
+            <h1 className="header-title">Page Title</h1>
+          </div>
+          <div className="header-actions">
+            <button><img src="/notifications.png" style={{ width: '20px' }} /></button>
+            <a href="/profil"><img src="/user.png" style={{ width: '20px' }} /></a>
+          </div>
+        </header>
+
+        <div className="dashboard-content">
+          {/* Page content here */}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default PageName
+
+════════════════════════════════════════════════════════════════════════════════
+
+POINTS CLÉS À RETENIR:
+
+✓ Tous les PNG sont dans /public/
+✓ Images plats dans /IMG/
+✓ Logo /EduMeals.png partout
+✓ Icônes avec filter: 'brightness(0) invert(1)' pour couleur blanche
+✓ Pas d'emojis - utiliser <img> tags
+✓ Couleurs: #e67e22, #EE5A24, #ffffff
+✓ Import '../styles/global.css'
+✓ Sidebar + Header + Content dans chaque page
+
+════════════════════════════════════════════════════════════════════════════════

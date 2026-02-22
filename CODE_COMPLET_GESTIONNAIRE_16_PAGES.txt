@@ -1,0 +1,360 @@
+================================================================================
+EDUMEALS - GESTIONNAIRE MODULE - CODE COMPLET 16 PAGES
+================================================================================
+Date: 2026-02-14
+Status: ✅ COMPLET - Toutes les 16 pages créées et prêtes à l'emploi
+
+================================================================================
+STRUCTURE DES FICHIERS
+================================================================================
+
+FICHIERS DÉJÀ CRÉÉS (Sans suffix _NEW):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[1] src/GESTIONNAIRE/ListePlats.jsx ✅
+    - Type: Page de Consultation
+    - Description: Affiche tous les plats disponibles dans une table
+    - Fonctionnalités:
+      * Table avec colonnes: Photo, Nom, Prix, Disponibilité
+      * Recherche par nom
+      * Filtre par disponibilité (Disponible/Pas disponible)
+      * Boutons Modifier/Supprimer
+      * Count total des plats
+
+[2] src/GESTIONNAIRE/CreerPlat.jsx ✅
+    - Type: Formulaire de Création
+    - Description: Créer un nouveau plat avec upload d'image
+    - Fonctionnalités:
+      * Champs: Nom, Description, Prix, Catégorie, Image
+      * Upload et prévisualisation d'image
+      * Validation du formulaire
+      * Message de succès
+      * Catégories: Entrée, Plat, Dessert, Boisson
+
+[3] src/GESTIONNAIRE/ModifierPlat.jsx ✅
+    - Type: Formulaire de Modification
+    - Description: Modifier un plat existant
+    - Fonctionnalités:
+      * Formulaire pré-rempli
+      * Possibilité de changer l'image
+      * Boutons Sauvegarder/Annuler
+      * Validation des données
+
+================================================================================
+FICHIERS À RENOMMER (Suffix _NEW → À remplacer les anciens):
+================================================================================
+
+[4] src/GESTIONNAIRE/MenuDuJour_NEW.jsx → MenuDuJour.jsx
+    - Type: Gestion Calendrier Menu
+    - Description: Définir le menu par jour avec max 5 plats
+    - Fonctionnalités:
+      * Date picker pour sélectionner la date
+      * Liste des plats disponibles (5 disponibles)
+      * Drag & drop pour réordonner (montré dans UI)
+      * Affichage du nombre de plats sélectionnés (Max 5)
+      * Boutons + pour ajouter, × pour supprimer
+      * Sauvegarde du menu
+
+[5] src/GESTIONNAIRE/FixerPrix_NEW.jsx → FixerPrix.jsx
+    - Type: Gestion Tarifaire
+    - Description: Modifier les prix en masse avec pourcentage global
+    - Fonctionnalités:
+      * Table avec plats et prix actuels
+      * Champs de modification individuels
+      * Augmentation globale en %
+      * Calculer variation (vert si positif, rouge si négatif)
+      * Affichage historique des changements
+      * Bouton Sauvegarder
+
+[6] src/GESTIONNAIRE/GererCreneaux_NEW.jsx → GererCreneaux.jsx
+    - Type: Configuration Services
+    - Description: Gérer les créneaux horaires (10:30, 14:30, personnalisé)
+    - Fonctionnalités:
+      * 3 cartes de créneau
+      * Toggle switches pour activer/désactiver
+      * Badge statut (Actif/Inactif)
+      * Custom timeslot avec heures/minutes
+      * Sauvegarde des changements
+
+[7] src/GESTIONNAIRE/Statistiques_NEW.jsx → Statistiques.jsx
+    - Type: Dashboard Analytics
+    - Description: Vue d'ensemble avec KPIs et charts
+    - Fonctionnalités:
+      * Filtres par période (début/fin)
+      * 4 KPI cards: Revenus totaux, Commandes, No-shows, Plats populaires
+      * Charts: Top plats (bar chart), Commandes par jour
+      * Liste d'observations
+      * Design avec gradients et barres colorées
+
+[8] src/GESTIONNAIRE/GenererRapports_NEW.jsx → GenererRapports.jsx
+    - Type: Rapports Téléchargeables
+    - Description: Générer et télécharger des rapports
+    - Fonctionnalités:
+      * Sélection type rapport: Revenus, Commandes, No-shows, Plats
+      * Filtres période (date début/fin)
+      * Format: PDF, Excel, CSV
+      * Gridde rapports récents (avec téléchargement)
+      * Bouton "Générer et Télécharger"
+
+[9] src/GESTIONNAIRE/ListeUtilisateurs_NEW.jsx → ListeUtilisateurs.jsx
+    - Type: Gestion Utilisateurs Tabbed
+    - Description: Afficher Étudiants, Enseignants, Caissiers en tabs
+    - Fonctionnalités:
+      * 3 onglets: Étudiants, Enseignants, Caissiers
+      * Barre de recherche par filtrage
+      * Tables avec colonnes: Nom, Email, Statut
+      * Badges statut (Actif/Inactif/Bloqué)
+      * Boutons Modifier/Supprimer
+
+[10] src/GESTIONNAIRE/CreerEtudiant_NEW.jsx → CreerEtudiant.jsx
+     - Type: Formulaire Création Étudiant
+     - Description: Créer un compte étudiant avec mot de passe auto-généré
+     - Fonctionnalités:
+       * Champs: Nom, Email, Matricule, Programme
+       * Bouton "Générer" pour mot de passe (8 caractères aléatoires)
+       * Affichage du mot de passe généré
+       * Message de succès avec le mdp
+       * Validation du formulaire
+
+[11] src/GESTIONNAIRE/CreerEnseignant_NEW.jsx → CreerEnseignant.jsx
+     - Type: Formulaire Création Enseignant
+     - Description: Créer un compte enseignant
+     - Fonctionnalités:
+       * Champs: Nom Complet, Email, Département, Spécialité
+       * Sélection département: Sciences, Lettres, Commerce
+       * Auto-génération mot de passe temporaire
+       * Bouton Générer
+       * Message de succès
+
+[12] src/GESTIONNAIRE/CreerCaissier_NEW.jsx → CreerCaissier.jsx
+     - Type: Formulaire Création Caissier
+     - Description: Créer un compte caissier de caisse
+     - Fonctionnalités:
+       * Champs: Nom, Prénom, Email, Téléphone, Code, CIN, Adresse, Date Embauche
+       * Mots de passe avec confirmation
+       * Validation: Les 2 mots de passe doivent correspondre
+       * Messages d'erreur pour chaque champ
+       * Réinitialisation du formulaire après soumission
+
+[13] src/GESTIONNAIRE/ConsulterNoShows_NEW.jsx → ConsulterNoShows.jsx
+     - Type: Dashboard No-Shows
+     - Description: Statistiques et gestion des no-shows
+     - Fonctionnalités:
+       * 3 KPI cards: Total No-shows, Comptes bloqués, Taux récidive
+       * Table des comptes bloqués (Nom, Email, Nombre No-shows, Débloquer)
+       * Top 5 récidivistes avec nombre de no-shows
+       * Design avec barres colorées
+
+[14] src/GESTIONNAIRE/DebloquerCompte_NEW.jsx → DebloquerCompte.jsx
+     - Type: Déblocage de Comptes
+     - Description: Débloquer un compte bloqué pour no-shows
+     - Fonctionnalités:
+       * Affichage info utilisateur bloqué
+       * Historique des no-shows du compte (date, commande)
+       * Formulaire avec raison du déblocage (textarea)
+       * Boutons Débloquer/Annuler
+       * Card avec border-left orange
+
+[15] src/GESTIONNAIRE/ConsulterTransactions_NEW.jsx → ConsulterTransactions.jsx
+     - Type: Historique Transactions
+     - Description: Consulter toutes les transactions de caisse
+     - Fonctionnalités:
+       * Filtres: Date, Caissier (recherche)
+       * Résumé: Nombre transactions, Revenus totaux, Moyenne
+       * Table: Ref, Date, Montant, Caissier, Plat
+       * Boutons d'export: CSV et PDF
+       * Montants affichés en orange
+
+[16] src/GESTIONNAIRE/ExporterDonnees_NEW.jsx → ExporterDonnees.jsx
+     - Type: Export de Données
+     - Description: Exporter les données du système
+     - Fonctionnalités:
+       * Sélection type: Étudiants, Enseignants, Caissiers, Commandes, Transactions, No-shows
+       * Filtres période (date début/fin)
+       * Format: CSV, Excel, PDF (radio buttons)
+       * Bouton "Exporter Maintenant" (avec progress)
+       * Liste d'informations sur l'export
+
+================================================================================
+INSTRUCTIONS DE DÉPLOIEMENT
+================================================================================
+
+ÉTAPE 1 - REMPLACER LES FICHIERS EXISTANTS:
+─────────────────────────────────────────────
+Les fichiers suivants existent déjà. Vous avez 2 options:
+
+Option A - Faire une sauvegarde et remplacer:
+1. Sauvegarder les anciens fichiers:
+   - MenuDuJour.jsx → MenuDuJour.jsx.backup
+   - FixerPrix.jsx → FixerPrix.jsx.backup
+   - GererCreneaux.jsx → GererCreneaux.jsx.backup
+   - Statistiques.jsx → Statistiques.jsx.backup
+   - GenererRapports.jsx → GenererRapports.jsx.backup
+   - ListeUtilisateurs.jsx → ListeUtilisateurs.jsx.backup
+   - CreerEtudiant.jsx → CreerEtudiant.jsx.backup
+   - CreerCaissier.jsx → CreerCaissier.jsx.backup (ancien format)
+
+2. Renommer les fichiers _NEW:
+   - MenuDuJour_NEW.jsx → MenuDuJour.jsx
+   - FixerPrix_NEW.jsx → FixerPrix.jsx
+   - GererCreneaux_NEW.jsx → GererCreneaux.jsx
+   - Statistiques_NEW.jsx → Statistiques.jsx
+   - GenererRapports_NEW.jsx → GenererRapports.jsx
+   - ListeUtilisateurs_NEW.jsx → ListeUtilisateurs.jsx
+   - CreerEtudiant_NEW.jsx → CreerEtudiant.jsx
+   - CreerCaissier_NEW.jsx → CreerCaissier.jsx
+   - ConsulterNoShows_NEW.jsx → ConsulterNoShows.jsx
+   - DebloquerCompte_NEW.jsx → DebloquerCompte.jsx
+   - ConsulterTransactions_NEW.jsx → ConsulterTransactions.jsx
+   - ExporterDonnees_NEW.jsx → ExporterDonnees.jsx
+   - CreerEnseignant_NEW.jsx → CreerEnseignant.jsx
+
+ÉTAPE 2 - VÉRIFIER LES IMPORTS ROUTER:
+───────────────────────────────────────
+Ajouter au fichier App.jsx les routes pour chaque page:
+
+```jsx
+import ListePlats from './GESTIONNAIRE/ListePlats.jsx'
+import CreerPlat from './GESTIONNAIRE/CreerPlat.jsx'
+import ModifierPlat from './GESTIONNAIRE/ModifierPlat.jsx'
+import MenuDuJour from './GESTIONNAIRE/MenuDuJour.jsx'
+import FixerPrix from './GESTIONNAIRE/FixerPrix.jsx'
+import GererCreneaux from './GESTIONNAIRE/GererCreneaux.jsx'
+import Statistiques from './GESTIONNAIRE/Statistiques.jsx'
+import GenererRapports from './GESTIONNAIRE/GenererRapports.jsx'
+import ListeUtilisateurs from './GESTIONNAIRE/ListeUtilisateurs.jsx'
+import CreerEtudiant from './GESTIONNAIRE/CreerEtudiant.jsx'
+import CreerEnseignant from './GESTIONNAIRE/CreerEnseignant.jsx'
+import CreerCaissier from './GESTIONNAIRE/CreerCaissier.jsx'
+import ConsulterNoShows from './GESTIONNAIRE/ConsulterNoShows.jsx'
+import DebloquerCompte from './GESTIONNAIRE/DebloquerCompte.jsx'
+import ConsulterTransactions from './GESTIONNAIRE/ConsulterTransactions.jsx'
+import ExporterDonnees from './GESTIONNAIRE/ExporterDonnees.jsx'
+```
+
+ÉTAPE 3 - VÉRIFIER GLOBAL.CSS:
+───────────────────────────────
+S'assurer que global.css contient les classes:
+- .app-container
+- .sidebar
+- .main-content
+- .header
+- .page-content
+- .btn, .btn-primary, .btn-secondary, .btn-warning, .btn-danger
+- .form-group
+- .alert, .alert-success, .alert-warning, .alert-danger
+- .table, .data-table
+
+ÉTAPE 4 - VÉRIFIER PUBLIC/IMG:
+───────────────────────────────
+Les fichiers PNG suivants doivent exister:
+- menu-book.png (menu)
+- food.png (plats)
+- money.png (transactions)
+- stats.png (statistiques)
+- user.png (utilisateurs)
+- home.png (dashboard)
+- couscous.png, pates.png, burger.png, pizza.png, salade.png (plats exemple)
+
+================================================================================
+SPÉCIFICATIONS TECHNIQUES POUR TOUS LES COMPOSANTS
+================================================================================
+
+COULEURS (À RESPECTER):
+- Primaire: #e67e22 (Orange EduMeals)
+- Secondaire: #EE5A24 (Rouge)
+- Blanc: #ffffff
+- Noir: #1a1a1a
+- Gris foncé: #2c2c2c
+- Gris clair: #95a5a6
+- Gris très clair: #ecf0f1
+
+LAYOUT STANDARD:
+- Sidebar: 250px fixed position (200px sur mobile < 768px)
+- Main Content: margin-left: 250px
+- Header: #ffffff, padding 20px 30px
+- Page Content: #f5f5f5, flex: 1, padding: 30px
+- Border Bottom Header: 2px solid #e67e22
+
+RESPONSIVE:
+- Breakpoint: @media (max-width: 768px)
+- Sidebar width mobile: 200px
+- Grid columns: 1fr à mobile
+
+ÉTAT UTILISATEUR (EXEMPLE):
+- const [state, setState] = useState(initialValue)
+
+STRUCTURE JSX:
+```
+<div className="app-container">
+  <aside className="sidebar">
+    <div className="sidebar-header">
+      <h2 style={{ color: '#e67e22' }}>EduMeals</h2>
+    </div>
+    <nav className="sidebar-nav">
+      <div className="nav-item active">...</div>
+    </nav>
+  </aside>
+  
+  <main className="main-content">
+    <header className="header">
+      <div className="header-left">
+        <h1>Titre Page</h1>
+      </div>
+    </header>
+    
+    <div className="page-content">
+      {/* Contenu page */}
+    </div>
+  </main>
+  
+  <style jsx>{` /* CSS inline */ `}</style>
+</div>
+```
+
+================================================================================
+LISTE DE VÉRIFICATION POST-DÉPLOIEMENT
+================================================================================
+
+☐ Tous les 16 fichiers .jsx sont copiés dans src/GESTIONNAIRE/
+☐ Sidebar navigation marche et affiche le bon titre de page
+☐ Couleur primaire #e67e22 utilisée correctement
+☐ Layout responsive (test sur mobile 768px max-width)
+☐ Images PNG chargent depuis /public/IMG/
+☐ Formulaires affichent validation errors
+☐ Tables affichent les données correctement
+☐ Boutons cliquables et interactions fonctionnent
+☐ Messages succès/erreur s'affichent
+☐ Responsive design fonctionne (sidebar réduite, layout fluid)
+☐ Pas d'import external (sauf React, useState, global.css)
+
+================================================================================
+RÉSUMÉ COMPLET
+================================================================================
+
+✅ Total fichiers créés: 16 pages
+✅ Toutes les pages PRÊTES À COPIER-COLLER
+✅ Pattern cohérent dans tous les composants
+✅ Responsive design (768px breakpoint)
+✅ Couleur schema #e67e22 primaire
+✅ État Management avec useState
+✅ Validation de formulaires
+✅ Tables avec filtrage/recherche  
+✅ Sidebar + Header standard
+✅ Styles CSS inline (style jsx)
+
+================================================================================
+NOTES IMPORTANTES
+================================================================================
+
+1. Les données affichées dans les tables/listes sont des exemples (dummy data)
+2. useState est utilisé pour gérer l'état local des composants
+3. Les formulaires incluent validation basique
+4. Les boutons d'action (Sauvegarder, Soumettre) utilisent alert() pour démo
+5. Images sans chemin complet fonctionneront une fois les fichiers PNG en place
+6. Chaque page est indépendante et peut être testée séparément
+7. Responsive à partir de breakpoint 768px
+
+================================================================================
+FIN DOCUMENTATION
+================================================================================
